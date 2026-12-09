@@ -49,8 +49,8 @@ def folder(label, **params):
 
 
 OVERLAY_NONE = getattr(xbmcgui, "ICON_OVERLAY_NONE", 0)
-OVERLAY_WATCHED = getattr(xbmcgui, "ICON_OVERLAY_WATCHED", 1)
-OVERLAY_IN_PROGRESS = getattr(xbmcgui, "ICON_OVERLAY_IN_PROGRESS", 3)
+OVERLAY_WATCHED = getattr(xbmcgui, "ICON_OVERLAY_WATCHED", 5)
+OVERLAY_IN_PROGRESS = getattr(xbmcgui, "ICON_OVERLAY_IN_PROGRESS", 8)
 
 
 def playable(label, simkl_context=None, playcount=0, overlay=OVERLAY_NONE,
@@ -363,7 +363,8 @@ def episodes(anime_id, title, mode):
             action="play", anime_id=anime_id, title=title, mode=mode, ep=ep,
         )
     xbmcplugin.setContent(HANDLE, "episodes")
-    xbmcplugin.endOfDirectory(HANDLE)
+    # Episode state comes from Kodi and Simkl; never reuse a stale directory listing.
+    xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=False)
 
 
 def stream_headers(referer, origin):
