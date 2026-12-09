@@ -15,7 +15,7 @@ ani-cli Couch is a Kodi video add-on for searching, browsing, and watching anime
 ## Requirements
 
 - Kodi 21 or later
-- ani-cli available on the system
+- ani-cli, bash, and curl available on Linux
 - Kodi's inputstream.adaptive add-on for adaptive HLS streams
 
 ## Install in Kodi
